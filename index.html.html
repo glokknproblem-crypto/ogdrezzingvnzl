@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OGDREZZING | Streetwear & Drip</title>
+    <!-- Iconos para las redes sociales y reproductor -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILOS GLOBALES - ESTÉTICA DRIP / DARK MODE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', 'Impact', sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #000000;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* SECCIÓN DE PRESENTACIÓN */
+        .hero-section {
+            background: linear-gradient(180deg, #000000 0%, #0b0b0b 100%);
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            border-bottom: 1px solid #151515;
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero-text {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cccccc;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .hero-highlight {
+            color: #ff0055;
+            font-weight: bold;
+        }
+
+        /* ICONOS DE REDES SOCIALES */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            color: #ffffff;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Arial', sans-serif;
+            text-transform: lowercase;
+        }
+
+        .social-icon i {
+            font-size: 2rem;
+        }
+
+        .social-icon.ig:hover {
+            color: #e1306c;
+            text-shadow: 0 0 10px rgba(225, 48, 108, 0.5);
+        }
+
+        .social-icon.tt:hover {
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* NAVEGACIÓN DE MARCAS */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background-color: #121212;
+            border-bottom: 2px solid #222;
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .brand-btn {
+            background: #1e1e1e;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .brand-btn:hover, .brand-btn.active {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff0055;
+            padding-left: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* GRILLA DE PRODUCTOS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: #111111;
+            border: 1px solid #222;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff0055;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #1a1a1a;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: #ff0055;
+            margin-bottom: 15px;
+        }
+
+        /* BOTÓN DE WHATSAPP */
+        .buy-btn {
+            display: inline-block;
+            width: 100%;
+            background: #25d366;
+            color: #fff;
+            padding: 12px;
+            text-decoration: none;
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+        }
+
+        .buy-btn:hover {
+            background: #128c7e;
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+        }
+
+        /* REPRODUCTOR DE MÚSICA FLOTANTE */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #ff0055;
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+        }
+
+        .music-btn {
+            background: #ff0055;
+            border: none;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.8rem;
+            color: #fff;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+
+        /* POPUP DE AUDIO */
+        .music-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 2px solid #ff0055;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.5);
+        }
+
+        .modal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #ff0055;
+        }
+
+        .modal-content p {
+            font-family: 'Arial', sans-serif;
+            color: #aaa;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .modal-btn {
+            background: #ffffff;
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            background: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 15px #ff0055;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #444;
+            font-size: 0.8rem;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODAL DE ENTRADA -->
+    <div class="music-modal" id="welcomeModal">
+        <div class="modal-content">
+            <h2>OGDREZZING</h2>
+            <p>¿Quieres activar la experiencia completa de una buena música?</p>
+            <button class="modal-btn" onclick="enableAudio(true)">SÍ, ENTRAR</button>
+            <button class="modal-btn" style="background: #222; color: #666; margin-left: 10px;" onclick="enableAudio(false)">NO</button>
+        </div>
+    </div>
+
+    <!-- AUDIO CON ENLACE LOCAL -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="11.1%20BLESSED%20@twin6lokk%20@romaglock_.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- REPRODUCTOR FLOTANTE -->
+    <div class="music-player">
+        <button class="music-btn" id="play-pause-btn" onclick="toggleMusic()">
+            <i class="fas fa-play"></i>
+        </button>
+        <div class="music-info" id="track-name">11.1 BLESSED @twin6lokk @romaglock_</div>
+    </div>
+
+    <header>
+        <div class="logo" onclick="showAllBrands()">OGDREZZING</div>
+    </header>
+
+    <!-- SECCIÓN DE PRESENTACIÓN -->
+    <section class="hero-section">
+        <h1 class="hero-title">Welcome to the Crew</h1>
+        <p class="hero-text">
+            Somos una tienda de ropa de calidad ubicada en <span class="hero-highlight">Venezuela</span>. Una tienda virtual con entregas nacionales y físicas. Confía en nosotros y compra tu mejor prenda.
+        </p>
+        
+        <div class="social-links">
+            <a href="https://instagram.com/ogdrezzing" target="_blank" class="social-icon ig">
+                <i class="fab fa-instagram"></i> @ogdrezzing
+            </a>
+            <a href="https://tiktok.com/@ogdrezzingworldwide" target="_blank" class="social-icon tt">
+                <i class="fab fa-tiktok"></i> @ogdrezzingworldwide
+            </a>
+        </div>
+    </section>
+
+    <!-- Menú de marcas -->
+    <nav id="brand-nav">
+        <button class="brand-btn active" onclick="filterBrand('all', event)">Ver Todo</button>
+        <button class="brand-btn" onclick="filterBrand('hellstar', event)">Hellstar</button>
+        <button class="brand-btn" onclick="filterBrand('chrome', event)">Chrome Hearts</button>
+        <button class="brand-btn" onclick="filterBrand('bape', event)">BAPE</button>
+        <button class="brand-btn" onclick="filterBrand('revenge', event)">Revenge</button>
+        <button class="brand-btn" onclick="filterBrand('sp5der', event)">Sp5der</button>
+    </nav>
+
+    <div class="container" id="main-content">
+        <!-- Catálogo dinámico -->
+    </div>
+
+    <footer>
+        &copy; 2026 OGDREZZING. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "584120000000"; 
+        const music = document.getElementById('bg-music');
+        const playBtn = document.getElementById('play-pause-btn');
+
+        // Forzar recarga del elemento de audio para evitar bloqueos de caché local
+        if (music) {
+            music.load();
+        }
+
+        function enableAudio(startPlay) {
+            document.getElementById('welcomeModal').style.display = 'none';
+            if(startPlay && music) {
+                music.play().then(() => {
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                }).catch(() => {
+                    // El navegador puede requerir interacción adicional
+                });
+            }
+        }
+
+        function toggleMusic() {
+            if (!music) return;
+            if (music.paused) {
+                music.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                music.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        // ==========================================
+        //  CATÁLOGO EDITABLE
+        // ==========================================
+        const products = [
+            { id: 1, brand: "hellstar", name: "Hellstar Capsule 10 Hoodie", price: "$120", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=Hellstar+Hoodie" },
+            { id: 2, brand: "hellstar", name: "Hellstar Records Tee", price: "$65", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=Hellstar+Tee" },
+            { id: 3, brand: "chrome", name: "Chrome Hearts Cross Hoodie", price: "$150", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=Chrome+Hoodie" },
+            { id: 4, brand: "chrome", name: "Chrome Hearts Trucker Hat", price: "$45", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=Chrome+Hat" },
+            { id: 5, brand: "bape", name: "BAPE Shark Full Zip Hoodie", price: "$140", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=BAPE+Shark" },
+            { id: 6, brand: "revenge", name: "Revenge Kill Hoodie Black", price: "$110", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=Revenge+Hoodie" },
+            { id: 7, brand: "sp5der", name: "Sp5der 555555 Pink Hoodie", price: "$130", img: "https://via.placeholder.com/300x300/1a1a1a/ffffff?text=Sp5der+Hoodie" }
+        ];
+
+        const brandNames = {
+            hellstar: "Hellstar Co.",
+            chrome: "Chrome Hearts",
+            bape: "A Bathing Ape",
+            revenge: "Revenge",
+            sp5der: "Sp5der Worldwide"
+        };
+
+        function renderCatalog(filter = 'all') {
+            const container = document.getElementById('main-content');
+            container.innerHTML = '';
+
+            let brandsToRender = filter === 'all' ? Object.keys(brandNames) : [filter];
+
+            brandsToRender.forEach(brandKey => {
+                const brandProducts = products.filter(p => p.brand === brandKey);
+                
+                if (brandProducts.length > 0) {
+                    const section = document.createElement('section');
+                    section.id = `section-${brandKey}`;
+                    
+                    const title = document.createElement('h2');
+                    title.className = 'section-title';
+                    title.innerText = brandNames[brandKey];
+                    section.appendChild(title);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'products-grid';
+
+                    brandProducts.forEach(product => {
+                        const wsMessage = encodeURIComponent(`¡Buenas! Me interesa la prenda de OGDREZZING:\n\n• Prenda: ${product.name}\n• Marca: ${brandNames[product.brand]}\n• Precio: ${product.price}\n\n¿Tienen disponibilidad?`);
+                        const wsLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${wsMessage}`;
+
+                        grid.innerHTML += `
+                            <div class="product-card">
+                                <img src="${product.img}" alt="${product.name}" class="product-img">
+                                <div class="product-info">
+                                    <h3 class="product-name">${product.name}</h3>
+                                    <p class="product-price">${product.price}</p>
+                                    <a href="${wsLink}" target="_blank" class="buy-btn">Pedir por WhatsApp</a>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    section.appendChild(grid);
+                    container.appendChild(section);
+                }
+            });
+        }
+
+        function filterBrand(brand, evt) {
+            renderCatalog(brand);
+            const buttons = document.querySelectorAll('.brand-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('active');
+            }
+            const navElement = document.getElementById('brand-nav');
+            window.scrollTo({ top: navElement.offsetTop - 80, behavior: 'smooth' });
+        }
+
+        function showAllBrands() {
+            const firstBtn = document.querySelector('.brand-btn');
+            filterBrand('all');
+            if(firstBtn) {
+                const buttons = document.querySelectorAll('.brand-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                firstBtn.classList.add('active');
+            }
+        }
+
+        renderCatalog();
+    </script>
+</body>
+</html>
